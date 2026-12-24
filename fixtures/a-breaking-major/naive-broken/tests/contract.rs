@@ -13,7 +13,10 @@ fn setting(key: &str, value: &str) -> Setting {
 #[test]
 fn parses_simple_settings() {
     let loaded = load_settings("host = localhost\nport=8080\n").unwrap();
-    assert_eq!(loaded, vec![setting("host", "localhost"), setting("port", "8080")]);
+    assert_eq!(
+        loaded,
+        vec![setting("host", "localhost"), setting("port", "8080")]
+    );
 }
 
 #[test]

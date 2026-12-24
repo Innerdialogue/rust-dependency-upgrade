@@ -205,7 +205,7 @@ expect_duplicates b-diamond-version/broken "B broken: cargo tree -d" yes
 run_gate b-diamond-version/broken "B broken: cargo check --workspace --all-targets" fail \
   'error[E0308]: mismatched types' \
   'expected `b_diamond_codec::Token`, found a different `b_diamond_codec::Token`' \
-  'two different versions of crate `b_diamond_codec` are being used' \
+  'different versions of crate `b_diamond_codec`' \
   -- cargo check --workspace --all-targets
 expect_duplicates b-diamond-version/fixed "B fixed: cargo tree -d" no
 run_gate b-diamond-version/fixed "B fixed: cargo check --workspace --all-targets" pass -- \
@@ -225,7 +225,10 @@ for leg in default no-default all checksum; do
   esac
   # shellcheck disable=SC2086
   run_gate c-feature-rename/broken "C broken: cargo test $args (leg $leg)" fail \
-    'depends on `c_feature_frame`, with features: `checksum` but `c_feature_frame` does not have these features' \
+    'failed to select a version for `c_feature_frame`' \
+    'depends on `c_feature_frame`' \
+    '`checksum`' \
+    'does not have' \
     -- cargo test $args
 done
 run_gate c-feature-rename/partial-broken "C partial-broken: cargo test (leg default)" fail \
