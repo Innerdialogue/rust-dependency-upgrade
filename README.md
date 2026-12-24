@@ -1,5 +1,7 @@
 # rust-dependency-upgrade
 
+[![CI](https://github.com/Innerdialogue/rust-dependency-upgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-dependency-upgrade/actions/workflows/ci.yml)
+
 A portable AI agent skill (`SKILL.md`) for **planning, performing, and verifying safe incremental dependency upgrades in Rust crates and Cargo workspaces**. It inventories manifests, `[workspace.dependencies]`, `[patch]`, `[features]`, `resolver`, and `Cargo.lock`, records a baseline, and triages each upgrade by risk (semver, MSRV, feature unification, duplicate versions from `cargo tree -d`, and dependency types exposed in the public API). It then upgrades one breaking dependency family at a time, updates the lockfile deliberately, migrates renamed APIs and feature flags, and re-runs a fresh set of Cargo gates after every step (`cargo check --workspace --all-targets`, `cargo test` with default features, `--no-default-features`, and `--all-features`, rustdoc with `-D warnings`, and `cargo tree -d`). When an upgrade causes cascading breaks, introduces duplicate incompatible types across a crate boundary, raises the MSRV beyond policy, or breaks the public feature or semver contract, it stops and rolls back that step only.
 
 ## When to use this skill

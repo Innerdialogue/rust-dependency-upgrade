@@ -1,0 +1,26 @@
+# rust-dependency-upgrade
+
+> Portable AI agent skill for planning, performing, and verifying safe incremental dependency upgrades in Rust crates and Cargo workspaces, one breaking dependency family at a time with fresh Cargo gates between steps.
+
+Repository: https://github.com/Innerdialogue/rust-dependency-upgrade
+
+All links below are relative to the repository root, so this index works offline, in forks, and on GitHub.
+
+## Primary Skill
+
+- [SKILL.md](SKILL.md): Core workflow: inventory and risk triage, characterization/contract tests, stepwise upgrade, verification gates, stop and rollback criteria, and the per-step report.
+
+## References
+
+- [inventory-and-risk-triage.md](references/inventory-and-risk-triage.md): Collecting the manifest and lockfile inventory, diffing `Cargo.lock`, Cargo's semver classification, risk factors (MSRV, feature unification, diamond duplicates, public re-exports), and the triage output.
+- [stepwise-upgrade-strategy.md](references/stepwise-upgrade-strategy.md): Order of work, the per-step loop, feature renames, splits, and removals, bridging adapters, and checkpoints.
+- [verification-and-rollback.md](references/verification-and-rollback.md): Baseline commands, gates after every step, optional ecosystem gates, stop and rollback criteria, how to roll back, and a reporting template.
+
+## Verification & Metadata
+
+- [README.md](README.md): Usage, install steps, prerequisites, fixture commands, CI, tested hosts, attribution, and licence.
+- [fixtures/verify.sh](fixtures/verify.sh): Verification runner for the three upgrade fixture groups, including parity checks, expected-fail checks, Clippy, and rustfmt checks.
+- [fixtures/README.md](fixtures/README.md): Individual fixture crates and the scenario each one illustrates.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): Read-only CI (`contents: read`) validating `SKILL.md` frontmatter and running `fixtures/verify.sh`.
+- [AGENTS.md](AGENTS.md): Instructions for coding agents editing this repository.
+- [LICENSE](LICENSE): MIT licence.
