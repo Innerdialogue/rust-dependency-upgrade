@@ -1,0 +1,9 @@
+# Completed upgrade: every member takes b_diamond_codec from
+# [workspace.dependencies], so exactly one version (2.x) is resolved.
+[workspace]
+resolver = "2"
+members = ["issuer", "verifier", "gateway"]
+exclude = ["codec-v1", "codec-v2"]
+
+[workspace.dependencies]
+b_diamond_codec = { path = "codec-v2" }

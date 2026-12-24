@@ -1,0 +1,14 @@
+[package]
+name = "c_feature_wire_fixed"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+c_feature_frame = { path = "../frame-v2", default-features = false }
+
+# `checksum` stays as the public feature name; it forwards to the renamed
+# 2.x feature so every leg of the feature matrix keeps 1.x behaviour.
+[features]
+default = ["checksum"]
+checksum = ["c_feature_frame/digest"]

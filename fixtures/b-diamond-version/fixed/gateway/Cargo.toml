@@ -1,0 +1,9 @@
+[package]
+name = "b_diamond_fixed_gateway"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+b_diamond_fixed_issuer = { path = "../issuer" }
+b_diamond_fixed_verifier = { path = "../verifier" }

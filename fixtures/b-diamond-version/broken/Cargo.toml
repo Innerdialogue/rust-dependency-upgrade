@@ -1,0 +1,8 @@
+# Partial upgrade: the verifier moved to b_diamond_codec 2.x while the issuer
+# still uses 1.x. The two codec crates are path dependencies that are NOT
+# workspace members (a workspace cannot contain two packages with the same
+# name), so Cargo resolves them as two versions of the same package.
+[workspace]
+resolver = "2"
+members = ["issuer", "verifier", "gateway"]
+exclude = ["codec-v1", "codec-v2"]

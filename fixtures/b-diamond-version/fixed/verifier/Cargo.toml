@@ -1,0 +1,8 @@
+[package]
+name = "b_diamond_fixed_verifier"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+b_diamond_codec = { workspace = true }

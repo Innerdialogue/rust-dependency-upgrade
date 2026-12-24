@@ -1,0 +1,13 @@
+[package]
+name = "c_feature_frame"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+# 2.x: `checksum` was renamed to `digest` and split into two independent
+# halves, `digest-encode` and `digest-verify`. `digest` enables both.
+[features]
+default = ["digest"]
+digest = ["digest-encode", "digest-verify"]
+digest-encode = []
+digest-verify = []

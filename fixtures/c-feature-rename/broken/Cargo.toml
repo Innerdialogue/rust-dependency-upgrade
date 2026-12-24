@@ -1,0 +1,13 @@
+[package]
+name = "c_feature_wire_broken"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+c_feature_frame = { path = "../frame-v2", default-features = false }
+
+# Stale forwarding from 1.x: `c_feature_frame` 2.x no longer has `checksum`.
+[features]
+default = ["checksum"]
+checksum = ["c_feature_frame/checksum"]

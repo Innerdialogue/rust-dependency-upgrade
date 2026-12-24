@@ -1,0 +1,11 @@
+[package]
+name = "a_major_settings_before"
+version = "0.3.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+a_major_kv = { path = "../codec-v1" }
+
+[lib]
+name = "a_major_settings"
